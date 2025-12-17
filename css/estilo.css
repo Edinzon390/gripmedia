@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #edf2f8;
+    padding: 40px;
+}
+
+.Testimonios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+        "main main side1 side2"
+        "light dark dark side2";
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card {
+    background-color: #48556a;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.card-main {
+    background-color: #733fc8;
+    grid-area: main;
+}
+
+.dark {
+    background-color: #19212e;
+    grid-area: dark;
+}
+
+.light {
+    background-color: rgb(224, 224, 224);
+    color: #333;
+    grid-area: light;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.user h4 {
+    font-size: 14px;
+}
+
+.user span {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.title {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.text {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.Restimonios article:nth-child(2) {
+    grid-area: side1;
+}
+
+.Testimonios article:nth-child(3) {
+    grid-area: light;
+}
+
+.Testimonios article:nth-child(5) {
+    grid-area: side2;
+}
+
+@media (max-width: 900px) {
+    .Testimonios {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "main main"
+            "side1 side2"
+            "light dark";
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    .Testimonios {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "main"
+            "side1"
+            "light"
+            "dark"
+            "side2";
+    }
+}
